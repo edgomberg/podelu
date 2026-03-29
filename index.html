@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ПО ДЕЛУ</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: #0f0f0f;
+      color: #f0f0f0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      width: 100%;
+      max-width: 900px;
+      padding: 48px 24px 32px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888;
+      font-weight: 500;
+    }
+
+    h1 {
+      font-size: clamp(36px, 8vw, 64px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: #999;
+      margin-top: 4px;
+      max-width: 400px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: opacity 0.15s;
+      cursor: pointer;
+      border: none;
+    }
+
+    .btn:hover { opacity: 0.85; }
+
+    .btn-primary {
+      background: #f0f0f0;
+      color: #0f0f0f;
+    }
+
+    .btn-secondary {
+      background: #1e1e1e;
+      color: #f0f0f0;
+      border: 1px solid #333;
+    }
+
+    .viewer {
+      width: 100%;
+      max-width: 900px;
+      padding: 0 24px 48px;
+      flex: 1;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 85vh;
+      min-height: 600px;
+      border: none;
+      border-radius: 8px;
+      background: #1a1a1a;
+    }
+
+    .mobile-fallback {
+      display: none;
+      background: #1a1a1a;
+      border-radius: 8px;
+      padding: 40px 24px;
+      text-align: center;
+      gap: 12px;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .mobile-fallback p { color: #888; font-size: 14px; margin-bottom: 8px; }
+
+    @media (max-width: 640px) {
+      .pdf-frame { display: none; }
+      .mobile-fallback { display: flex; }
+    }
+
+    footer {
+      padding: 16px 24px;
+      font-size: 12px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="eyebrow">Манифест</div>
+    <h1>ПО ДЕЛУ</h1>
+    <p class="subtitle">Как работать с людьми, которым не всё равно</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="po-delu-v1.pdf" download="ПО_ДЕЛУ.pdf">
+        Скачать PDF
+      </a>
+      <a class="btn btn-secondary" href="po-delu-v1.pdf" target="_blank">
+        Открыть в новой вкладке
+      </a>
+    </div>
+  </header>
+
+  <div class="viewer">
+    <iframe class="pdf-frame" src="po-delu-v1.pdf#view=FitH" title="ПО ДЕЛУ PDF"></iframe>
+    <div class="mobile-fallback">
+      <p>На мобильном PDF-просмотр недоступен.</p>
+      <a class="btn btn-primary" href="po-delu-v1.pdf" download="ПО_ДЕЛУ.pdf">Скачать PDF</a>
+    </div>
+  </div>
+
+  <footer>edgomberg.com</footer>
+
+</body>
+</html>
